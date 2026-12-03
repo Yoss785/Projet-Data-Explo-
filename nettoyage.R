@@ -28,5 +28,5 @@ rownames(Dataset) <- df$Player
 
 # 5. Tri alphabétique sur le nom des joueurs et export au format TP
 Dataset <- Dataset[order(rownames(Dataset)), ]
-write.table(Dataset, file = "joueurs_top5_europe_reel_2025_2026.csv",
+write.table(Dataset, file = "joueurs_top5_europe_2025_2026.csv",
             sep = ";", dec = ".", row.names = TRUE, col.names = NA)

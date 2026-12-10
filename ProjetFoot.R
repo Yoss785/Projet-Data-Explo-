@@ -1,13 +1,13 @@
-# ============================================================
-# PROJET DATA EXPLORATION
-# Analyse des joueurs des 5 grands championnats europeens
-# Saison 2025-2026 
-# ============================================================
+
+#                         PROJET DATA EXPLORATION
+#         Analyse des joueurs des 5 grands championnats europeens
+#                            Saison 2025-2026 
 
 
-# ============================================================
-# 1. IMPORTATION DES DONNEES
-# ============================================================
+
+
+#                       1. IMPORTATION DES DONNEES
+
 
 # Importer le fichier CSV en utilisant une fenetre de selection
 # header = TRUE : la premiere ligne contient les noms des colonnes
@@ -29,9 +29,9 @@ names(data)
 str(data)
 
 
-# ============================================================
-# 2. PREPARATION DES DONNEES
-# ============================================================
+
+#                         2. PREPARATION DES DONNEES
+
 
 # Convertir les variables qualitatives en facteurs
 data$Poste <- as.factor(data$Poste)
@@ -52,9 +52,9 @@ str(data)
 summary(data)
 
 
-# ============================================================
-# 3. VERIFICATION ET NETTOYAGE DES DONNEES
-# ============================================================
+
+#                    3. VERIFICATION ET NETTOYAGE DES DONNEES
+
 
 # Compter le nombre de valeurs manquantes
 sum(is.na(data))
@@ -69,9 +69,9 @@ sum(duplicated(data$Joueur))
 # Aucune suppression de ligne n'est necessaire
 
 
-# ============================================================
-# 4. ANALYSE UNIVARIEE QUANTITATIVE
-# ============================================================
+
+#                       4. ANALYSE UNIVARIEE QUANTITATIVE
+
 
 # Creer un tableau contenant uniquement les 7 variables
 # quantitatives du dataset
@@ -85,9 +85,9 @@ quanti <- data[, c("Buts",
                    "Interceptions")]
 
 
-# ------------------------------------------------------------
-# 4.1 Statistiques descriptives
-# ------------------------------------------------------------
+
+#                       4.1 Statistiques descriptives
+
 
 # Calculer pour chaque variable :
 # Minimum, premier quartile, mediane,
@@ -103,9 +103,9 @@ sapply(quanti, var)
 sapply(quanti, sd)
 
 
-# ------------------------------------------------------------
-# 4.2 Histogrammes
-# ------------------------------------------------------------
+
+#                             4.2 Histogrammes
+
 
 # Diviser la fenetre graphique en 3 lignes et 3 colonnes
 par(mfrow = c(3, 3))
@@ -124,29 +124,3 @@ for (variable in names(quanti)) {
 
 # Retablir l'affichage normal des graphiques
 par(mfrow = c(1, 1))
-
-
-# ------------------------------------------------------------
-# 4.3 Boites a moustaches (Boxplots)
-# ------------------------------------------------------------
-
-# Diviser la fenetre graphique en 3 lignes et 3 colonnes
-par(mfrow = c(3, 3))
-
-# Parcourir les 7 variables quantitatives
-for (variable in names(quanti)) {
-  
-  # Generer une boite a moustaches pour chaque variable
-  # Permet de visualiser les quartiles, la mediane,
-  # la dispersion et les valeurs atypiques
-  boxplot(quanti[[variable]],
-          main = variable,
-          ylab = variable,
-          col = "skyblue")
-}
-
-# Retablir l'affichage normal des graphiques
-par(mfrow = c(1, 1))
-
-
-summary(data[, c("Poste", "Championnat", "Tranche_Age")])

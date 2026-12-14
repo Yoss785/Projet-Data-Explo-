@@ -61,7 +61,8 @@ moyennes2
 #3- La précision des tirs dépend-elle du poste ?
 dbTirs <- subset(dataCsv, Tirs >= 10)
 dbTirs$Precision <- dbTirs$Tirs_Cadres / dbTirs$Tirs
-dbTirs$Poste <- as.factor(dbTirs$Poste)
+dbTirs$Poste <- factor(dbTirs$Poste, levels = c("Defenseur", "Milieu", "Attaquant"))
+
 
 table(dbTirs$Poste)
 tapply(dbTirs$Precision, dbTirs$Poste, mean)

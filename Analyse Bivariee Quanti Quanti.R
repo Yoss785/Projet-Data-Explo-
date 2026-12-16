@@ -12,11 +12,6 @@ boxplot(scale(quanti), las = 2, col = rainbow(7), main = "Dispersion des variabl
 par(mar = c(5, 4, 4, 2))
 
 
-# Matrice des nuages de points deux à deux
-
-pairs(quanti, pch = 19, cex = 0.5, col = rgb(0, 0, 1, 0.4), main = "Nuages de points deux à deux")
-
-
 # Matrice de corrélation linéaire
 
 mat_cor <- cor(quanti)
@@ -32,6 +27,8 @@ abline(modele, col = "red", lwd = 2)
 
 summary(modele)
 
+
+# Vérifier les 3 hypothèses : 
 
 # Moyenne nulle des résidus
 

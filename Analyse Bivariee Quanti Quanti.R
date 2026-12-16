@@ -1,7 +1,6 @@
 #                 ANALYSE BIVARIEE : QUANTITATIVE/QUANTITATIVE
 
 tab <- read.csv2(file.choose(), header = TRUE)
-
 quanti = tab[, c("Buts","Passes_Dec","Tirs","Tirs_Cadres","Centres","Tacles","Interceptions")]
 
 
@@ -21,19 +20,14 @@ print(round(mat_cor, 2))
 # Affichage de la régression linéaire
 
 plot(quanti$Tirs, quanti$Buts, main = "Nombre de buts en fonction du nombre de tirs", xlab = "Tirs", ylab = "Buts", pch = 19, col = "steelblue")
-
 modele <- lm(Buts ~ Tirs, data = quanti)
 abline(modele, col = "red", lwd = 2)
-
 summary(modele)
 
 
 # Vérifier les 3 hypothèses : 
 
-# Moyenne nulle des résidus
-
 mean(modele$residuals)
-
 
 # Variance constante et absence de structure
 
@@ -69,7 +63,6 @@ plot(quanti$Tirs, quanti$Tirs_Cadres,
      main = "Tirs cadrés en fonction des tirs totaux",
      xlab = "Tirs", ylab = "Tirs cadrés",
      pch = 19, col = "darkorange")
-
 modele2 <- lm(Tirs_Cadres ~ Tirs, data = quanti)
 abline(modele2, col = "blue", lwd = 2)
 summary(modele2)

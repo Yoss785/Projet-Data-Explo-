@@ -80,21 +80,71 @@ par(mfrow = c(1, 1), mar = c(5.1, 4.1, 4.1, 2.1))
 
 # 2. Analyse bivariee : quanti x quanti
 
+# Boite de Tukey comparative (variables centrees-reduites)
+par(mar = c(8, 4, 3, 1))
+boxplot(scale(vars_quanti), las = 2, col = rainbow(7),
+        main = "Dispersion des variables quantitatives (centrees-reduites)",
+        ylab = "Variables centrees-reduites")
+par(mar = c(5.1, 4.1, 4.1, 2.1))
+
+# Matrice de correlation lineaire et tests (Pearson & Spearman)
 mat_cor <- cor(vars_quanti, method = "pearson")
 print(round(mat_cor, 2))
 corrplot(mat_cor, method = "color", type = "upper",
          tl.cex = 0.8, addCoef.col = "black", number.cex = 0.7)
 
-print(cor.test(data$Buts, data$Passes_Dec, method = "pearson"))
-print(cor.test(data$Buts, data$Passes_Dec, method = "spearman", exact = FALSE))
+print(cor.test(data$Buts, data$Tirs, method = "pearson"))
+print(cor.test(data$Buts, data$Tirs, method = "spearman", exact = FALSE))
 
-p_qq <- ggplot(data, aes(x = Buts, y = Passes_Dec)) +
-  geom_point(alpha = 0.6, color = "steelblue") +
-  geom_smooth(method = "lm", formula = y ~ x, color = "red", se = FALSE) +
-  theme_minimal() +
-  labs(title = "Relation entre les buts et les passes decisives",
-       x = "Buts", y = "Passes decisives")
-print(p_qq)
+# --- Modele 1 : Regression lineaire Buts ~ Tirs ---
+plot(data$Tirs, data$Buts,
+     main = "Nombre de buts en fonction du nombre de tirs",
+     xlab = "Tirs", ylab = "Buts", pch = 19, col = "steelblue")
+modele <- lm(Buts ~ Tirs, data = data)
+abline(modele, col = "red", lwd = 2)
+print(summary(modele))
+
+# Verification des hypotheses sur les residus (Modele 1)
+print(c(Moyenne_residus_M1 = mean(modele$residuals)))
+
+plot(fitted(modele), rstandard(modele),
+     ylim = range(-3, 3, rstandard(modele)),
+     xlab = "Valeurs predites (Buts estimes)",
+     ylab = "Residus standardises",
+     main = "Analyse des residus standardises (Buts ~ Tirs)",
+     pch = 19, col = "darkgray")
+abline(h = 0, lty = 2)
+abline(h = c(-2, 2), col = "red", lwd = 2)
+
+# Previsions pour 30, 60 et 100 tirs
+newx <- data.frame(Tirs = c(30, 60, 100))
+prev <- predict(modele, newdata = newx)
+print(cbind(newx, Buts_Predits = round(prev, 1)))
+
+plot(data$Tirs, data$Buts,
+     main = "Previsions de buts selon le volume de tirs",
+     xlab = "Tirs", ylab = "Buts", pch = 19, col = "lightgray")
+abline(modele, col = "red", lwd = 2)
+points(newx$Tirs, prev, col = "darkgreen", pch = 17, cex = 1.5)
+
+# --- Modele 2 : Regression lineaire Tirs_Cadres ~ Tirs ---
+plot(data$Tirs, data$Tirs_Cadres,
+     main = "Tirs cadres en fonction des tirs totaux",
+     xlab = "Tirs", ylab = "Tirs cadres",
+     pch = 19, col = "darkorange")
+modele2 <- lm(Tirs_Cadres ~ Tirs, data = data)
+abline(modele2, col = "blue", lwd = 2)
+print(summary(modele2))
+
+# Verification des residus (Modele 2)
+plot(fitted(modele2), rstandard(modele2),
+     ylim = range(-3, 3, rstandard(modele2)),
+     xlab = "Valeurs predites (Tirs cadres estimes)",
+     ylab = "Residus standardises",
+     main = "Residus standardises (Tirs_Cadres ~ Tirs)",
+     pch = 19, col = "darkgray")
+abline(h = 0, lty = 2)
+abline(h = c(-2, 2), col = "red", lwd = 2)
 
 
 # 3. Analyse bivariee : quanti x quali

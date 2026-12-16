@@ -1,3 +1,4 @@
+#Analyse bivariée Quanti Quali
 setwd("~/Documents/Obsidian/Études/Ing 1 Info/Data Exploration/Projet")
 dataCsv <- read.csv2("Joueurs_top5_europe_2025_2026.csv", header = TRUE, sep = ";" )
 

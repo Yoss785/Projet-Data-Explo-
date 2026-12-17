@@ -1,20 +1,14 @@
 
 #                ANALYSE BIVARIEE : QUALITATIVE/QUALITATIVE
-
 joueurs <- read.csv2(file.choose(), header = TRUE)
-
-
 # 1er CROISEMENT : POSTE / CHAMPIONNAT
 
 tab <- table(joueurs$Poste, joueurs$Championnat)
 print(tab)
-
-
 # Calcul des pourcentages par championnat
 
 pourcentages <- prop.table(tab, margin = 2) * 100
 print(round(pourcentages, 2))
-
 
 # Représentation graphique de la répartition des postes par championnat
 
@@ -26,7 +20,6 @@ barplot(pourcentages,
         xlab = "Championnat",
         ylab = "Pourcentage (%)",
         ylim = c(0, 100))
-
 
 # Test du Khi-deux : Existe-t-il un lien entre le poste et le championnat ?
 
@@ -87,7 +80,6 @@ print(round(pourcentages_champ_age, 2))
 
 
 # Représentation graphique de la répartition des âges par championnat
-
 barplot(
   t(pourcentages_champ_age),
   beside = FALSE,
